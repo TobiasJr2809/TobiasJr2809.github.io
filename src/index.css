@@ -1,0 +1,385 @@
+:root {
+  --ink: #17213a;
+  --muted: #4a5672;
+  --ground: #f5f7fb;
+  --blue: #c9ddfb;
+  --orange: #ffb454;
+  --orange-soft: #ffe3bc;
+  --link-hover: #1d4fd7;
+  --title: clamp(2rem, 4vw, 2.875rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h2 {
+  font-size: var(--title);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--link-hover);
+  outline-offset: 3px;
+}
+
+/* Piezas que se repiten */
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+.section {
+  padding-block: 80px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 36px 48px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding-inline: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--link-hover);
+}
+
+.button-primary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.button-primary:hover {
+  background: var(--link-hover);
+  color: #fff;
+}
+
+/* Encabezado y presentación */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-top: 24px;
+}
+
+.header-name {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  font-size: 1.0625rem;
+}
+
+.nav a {
+  padding-block: 11px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-block: 80px 72px;
+}
+
+.hero h1 {
+  max-width: 980px;
+  font-size: clamp(2.5rem, 6.4vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero-greeting {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 1.3125rem;
+}
+
+/* Proyectos */
+
+.projects {
+  background: #fff;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.section-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 1.1875rem;
+}
+
+.section-intro h2 {
+  color: var(--ink);
+}
+
+.project {
+  display: grid;
+  align-items: center;
+  gap: 32px 48px;
+}
+
+.project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #cbd3e1;
+  border-radius: 12px;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project h3 {
+  font-size: 2rem;
+}
+
+.project-highlight {
+  padding: 16px 20px 18px;
+  border-radius: 12px;
+  background: var(--orange-soft);
+}
+
+.project-highlight h4 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.project-tech {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Método de trabajo */
+
+.method {
+  background: var(--blue);
+}
+
+.method h3 {
+  margin-bottom: 8px;
+}
+
+/* Trayectoria */
+
+.background-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 1.0625rem;
+}
+
+.background-list strong,
+.background-list span {
+  display: block;
+}
+
+.background-list p {
+  margin-top: 14px;
+}
+
+/* Contacto */
+
+.contact {
+  padding-block: 80px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.contact a:hover {
+  color: var(--orange);
+}
+
+.contact :focus-visible {
+  outline-color: var(--orange);
+}
+
+.contact-layout {
+  display: grid;
+  align-items: center;
+  gap: 40px 72px;
+}
+
+.contact-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 460px;
+  color: #dce3f0;
+  font-size: 1.1875rem;
+}
+
+.contact-intro h2 {
+  color: #fff;
+  text-wrap: balance;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  padding-block: 8px;
+}
+
+.contact-row + .contact-row {
+  border-top: 1px solid #46536f;
+}
+
+.contact-row dt {
+  display: flex;
+  flex: 0 0 230px;
+  align-items: center;
+  gap: 16px;
+  color: #c3cde0;
+}
+
+.contact-row dd {
+  display: flex;
+  flex: 1 1 240px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.contact-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.contact-row .contact-call {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* En el computador, las imágenes y los datos de contacto ocupan la columna más ancha. */
+@media (min-width: 900px) {
+  .project {
+    grid-template-columns: 5fr 4fr;
+  }
+
+  .contact-layout {
+    grid-template-columns: 4fr 5fr;
+  }
+}
+
+/* En el celular, el dato queda debajo de su nombre, alineado con el texto. */
+@media (max-width: 560px) {
+  .contact-row dt {
+    flex-basis: 100%;
+    padding-top: 8px;
+  }
+
+  .contact-row dd {
+    padding-left: 42px;
+  }
+}
